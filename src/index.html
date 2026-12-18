@@ -678,6 +678,121 @@ dialog.wn::backdrop{background:oklch(0 0 0/.62);backdrop-filter:blur(3px)}
 .wn-f{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 30px 24px;border-top:1px solid var(--line);margin-top:10px}
 .wn-f a{font-size:13px;color:var(--dim);border-bottom:1px solid var(--line)}.wn-f a:hover{color:var(--ac);border-color:var(--ac)}
 .wn-f button{background:var(--ac);color:var(--onac);padding:11px 26px;border-radius:5px;font-weight:650;font-size:14.5px}.wn-f button:hover{filter:brightness(1.1)}
+/* ===== Сезонна тема «Зима» (вмикається з каталогу: "season": "winter") ===== */
+#garland,#snowfx,.vstar{display:none}
+html[data-season=winter] #garland{display:block;position:fixed;left:0;right:0;top:51px;height:34px;z-index:8;pointer-events:none;transition:opacity .8s}
+body.loading #garland{opacity:0}
+html[data-season=winter] .stage{padding-top:30px}
+#garland svg{display:block;width:100%;height:100%;overflow:visible}
+#garland .wire{fill:none;stroke:oklch(.32 .02 60);stroke-width:1.4}
+#garland .hk{fill:oklch(.36 .02 60)}
+#garland .bb{--c:oklch(.82 .16 75)}
+#garland .bb .cap{fill:oklch(.4 .02 60)}
+#garland .bb .gw{fill:var(--c);opacity:.45;filter:blur(5px)}
+#garland .bb .gl{fill:var(--c)}
+#garland .bb .hl{fill:#fff;opacity:.55}
+#garland .bb{animation:tw var(--td,3.2s) ease-in-out var(--dl,0s) infinite}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.6}}
+#garland .bb.wv{animation:wv .7s ease-out var(--wd,0s) both}
+@keyframes wv{0%{opacity:.25}35%{opacity:1;filter:brightness(1.8)}100%{opacity:1;filter:none}}
+html[data-season=winter] #snowfx{display:block;position:fixed;left:0;top:56px;width:100%;height:calc(100% - 56px);z-index:7;pointer-events:none}
+html[data-calm] #snowfx{display:none!important}
+/* сніг на плитках */
+.snowcap{position:absolute;left:-2px;right:-2px;top:0;height:14px;z-index:3;pointer-events:none;transform-origin:50% 0;
+  background:linear-gradient(oklch(.99 .005 240),oklch(.93 .02 240));
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 14' preserveAspectRatio='none'%3E%3Cpath d='M0 0H150V7C147 7 146 9 143 9S139 6 135 6 130 11 126 11 122 8 118 8C115 8 115 13 112 13S109 9 106 9 99 7 95 7 90 10 86 10 81 6 76 6 71 9 67 9 64 12 61 12 58 8 54 8 48 6 43 6 38 10 33 10 29 7 25 7 21 11 17 11 13 8 9 8 4 6 0 7Z'/%3E%3C/svg%3E") repeat-x var(--sx,0px) 0/150px 14px;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 14' preserveAspectRatio='none'%3E%3Cpath d='M0 0H150V7C147 7 146 9 143 9S139 6 135 6 130 11 126 11 122 8 118 8C115 8 115 13 112 13S109 9 106 9 99 7 95 7 90 10 86 10 81 6 76 6 71 9 67 9 64 12 61 12 58 8 54 8 48 6 43 6 38 10 33 10 29 7 25 7 21 11 17 11 13 8 9 8 4 6 0 7Z'/%3E%3C/svg%3E") repeat-x var(--sx,0px) 0/150px 14px;
+  filter:drop-shadow(0 2px 2px oklch(0 0 0/.35));animation:capgrow 40s linear both}
+@keyframes capgrow{0%{transform:scaleY(.05);opacity:0}8%{opacity:.9}100%{transform:none;opacity:1}}
+.snowcap.shed{animation:capfall .6s cubic-bezier(.4,0,1,1) forwards}
+@keyframes capfall{to{transform:translateY(22px) scaleY(.6);opacity:0}}
+/* вертепна зірка на заставці */
+html[data-season=winter] .sp-core .mk.big{display:none}
+html[data-season=winter] .vstar{display:block;width:104px;height:150px;overflow:visible;filter:drop-shadow(0 0 18px oklch(.82 .16 75/.5))}
+.vstar .ray{fill:oklch(.82 .16 75/.12);stroke:oklch(.84 .16 75);stroke-width:2;stroke-linejoin:round}
+.vstar .spin{transform-origin:52px 52px;animation:vspin 9s linear infinite}
+.vstar .in{fill:oklch(.84 .16 75)}
+.vstar .ring{fill:none;stroke:oklch(.84 .16 75/.55);stroke-width:1.5;stroke-dasharray:3 4;transform-origin:52px 52px;animation:vspin 14s linear infinite reverse}
+.vstar .pole{stroke:oklch(.5 .05 60);stroke-width:3;stroke-linecap:round}
+.vstar .rb{fill:none;stroke-width:2.5;stroke-linecap:round;transform-origin:52px 76px;animation:rbs 2.6s ease-in-out infinite}
+.vstar .rb.a{stroke:oklch(.7 .15 250)}.vstar .rb.b{stroke:oklch(.9 .17 98);animation-delay:-1.3s}
+@keyframes vspin{to{transform:rotate(360deg)}}
+@keyframes rbs{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+/* «Твій рік з Ліхтарем»: повноекранні слайди, як підсумки року в Steam чи Discord */
+#yrp{position:fixed;inset:0;z-index:70;background:#07070a;color:#fff;display:flex;flex-direction:column;overflow:hidden;animation:fadein .4s ease both;user-select:none}
+#yrp .rp-bg{position:absolute;inset:-60px;background-size:cover;background-position:center;filter:blur(48px) saturate(1.3);opacity:.32;transition:background-image .6s,opacity .6s;transform:scale(1.1)}
+#yrp::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 40%,transparent 30%,#07070a 85%)}
+#yrp .rp-top{position:relative;z-index:3;display:flex;gap:6px;padding:18px 22px 0 22px;align-items:center}
+#yrp .rp-seg{flex:1;height:3px;border-radius:2px;background:oklch(1 0 0/.18);overflow:hidden}
+#yrp .rp-seg i{display:block;height:100%;width:0;background:#fff}
+#yrp .rp-seg.rp-done i{width:100%}
+#yrp .rp-seg.rp-cur i{animation:rpbar var(--dur,6s) linear forwards}
+#yrp.paused .rp-seg.rp-cur i{animation-play-state:paused}
+@keyframes rpbar{to{width:100%}}
+#yrp .rp-x{margin-left:14px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;background:oklch(1 0 0/.1);font-size:18px}
+#yrp .rp-x:hover{background:oklch(1 0 0/.2)}
+#yrp .rp-brand{position:relative;z-index:3;padding:14px 24px 0;font:600 12px var(--body);letter-spacing:.16em;text-transform:uppercase;color:oklch(1 0 0/.55)}
+#yrp .rp-brand b{color:oklch(.84 .16 75)}
+#yrp .rp-st{position:relative;z-index:2;flex:1;display:grid;place-items:center;padding:20px 40px 60px}
+#yrp .rp-sl{display:none;flex-direction:column;align-items:center;text-align:center;max-width:980px}
+#yrp .rp-sl.rp-on{display:flex}
+#yrp .rp-sl.rp-on>*{opacity:0;animation:rpin .7s cubic-bezier(.2,.7,.2,1) forwards}
+#yrp .rp-sl.rp-on>*:nth-child(2){animation-delay:.12s}#yrp .rp-sl.rp-on>*:nth-child(3){animation-delay:.24s}#yrp .rp-sl.rp-on>*:nth-child(4){animation-delay:.36s}#yrp .rp-sl.rp-on>*:nth-child(5){animation-delay:.48s}
+@keyframes rpin{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+#yrp .rp-k{font:600 14px var(--body);letter-spacing:.16em;text-transform:uppercase;color:oklch(.84 .16 75)}
+#yrp .rp-yy{font:800 clamp(140px,22vw,300px)/.85 var(--disp);letter-spacing:-.04em;background:linear-gradient(180deg,#fff 20%,oklch(.84 .16 75) 95%);-webkit-background-clip:text;background-clip:text;color:transparent;margin:14px 0 18px}
+#yrp .rp-h{font:800 clamp(34px,4.6vw,60px)/1.05 var(--disp);letter-spacing:-.02em;max-width:820px}
+#yrp .rp-h em{font-style:normal;color:oklch(.84 .16 75)}
+#yrp .rp-p{margin-top:16px;font-size:19px;line-height:1.45;color:oklch(1 0 0/.66);max-width:620px}
+#yrp .rp-n{font:800 clamp(120px,16vw,210px)/.9 var(--disp);color:oklch(.84 .16 75);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+/* обкладинки */
+#yrp .rp-cv{position:relative;aspect-ratio:2/3;border-radius:8px;overflow:hidden;background:linear-gradient(160deg,oklch(.42 .1 var(--th,75)),oklch(.2 .06 var(--th,75)));box-shadow:0 30px 60px -20px oklch(0 0 0/.8),0 0 0 1px oklch(1 0 0/.08)}
+#yrp .rp-cv img{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover}
+#yrp .rp-cv span{position:absolute;inset:0;z-index:0;display:grid;place-items:center;font:800 64px var(--disp);color:oklch(1 0 0/.35)}
+#yrp .rp-fan{position:relative;height:300px;width:min(720px,90vw);margin:6px 0 30px}
+#yrp .rp-fan .rp-cv{position:absolute;left:50%;bottom:0;width:180px;margin-left:-90px;transform-origin:50% 120%;transform:rotate(var(--r)) translateY(var(--y));transition:transform .4s}
+#yrp .rp-hero{width:240px;margin:24px 0 26px;transform:rotate(-2deg)}
+#yrp .rp-row{display:flex;gap:16px;justify-content:center;margin:28px 0 8px;flex-wrap:wrap}
+#yrp .rp-row .rp-cv{width:118px}
+#yrp .rp-row .rp-cv.rp-dim{filter:grayscale(.6) brightness(.55)}
+#yrp .rp-row .rp-cv .rp-bar{position:absolute;left:8px;right:8px;bottom:8px;height:4px;border-radius:2px;background:oklch(1 0 0/.25);overflow:hidden}
+#yrp .rp-row .rp-cv .rp-bar::after{content:"";position:absolute;inset:0;width:var(--pg);background:oklch(.84 .16 75)}
+#yrp .rp-stats{display:flex;gap:48px;justify-content:center;margin-top:30px;flex-wrap:wrap}
+#yrp .rp-stats div{display:flex;flex-direction:column;align-items:center}
+#yrp .rp-stats b{font:800 54px/1 var(--disp);font-variant-numeric:tabular-nums}
+#yrp .rp-stats span{margin-top:8px;font-size:15px;color:oklch(1 0 0/.6)}
+/* підсумкова картка */
+#yrp .rp-card{width:400px;border-radius:16px;overflow:hidden;background:linear-gradient(170deg,#1c1710,#0d0c0a 60%);border:1px solid oklch(.84 .16 75/.35);box-shadow:0 40px 90px -20px oklch(0 0 0/.9),0 0 80px -30px oklch(.84 .16 75/.5);text-align:left}
+#yrp .rp-card .rp-ct{display:flex;justify-content:space-between;align-items:baseline;padding:22px 24px 0}
+#yrp .rp-card .rp-ct b{font:800 46px/1 var(--disp);letter-spacing:-.02em;color:oklch(.84 .16 75)}
+#yrp .rp-card .rp-ct span{font:600 11px var(--body);letter-spacing:.14em;text-transform:uppercase;color:oklch(1 0 0/.5)}
+#yrp .rp-card .rp-strip{display:flex;gap:8px;padding:18px 24px}
+#yrp .rp-card .rp-strip .rp-cv{flex:1;border-radius:5px;box-shadow:none}
+#yrp .rp-card .rp-strip .rp-cv span{font-size:28px}
+#yrp .rp-card .rp-cs{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid oklch(1 0 0/.08)}
+#yrp .rp-card .rp-cs div{padding:16px 0 18px 24px}
+#yrp .rp-card .rp-cs div+div{border-left:1px solid oklch(1 0 0/.08)}
+#yrp .rp-card .rp-cs b{display:block;font:800 28px/1 var(--disp)}
+#yrp .rp-card .rp-cs span{display:block;margin-top:6px;font-size:12px;color:oklch(1 0 0/.55);line-height:1.3}
+#yrp .rp-card .rp-cf{padding:14px 24px;background:oklch(1 0 0/.04);font-size:12px;color:oklch(1 0 0/.5);display:flex;justify-content:space-between}
+#yrp .rp-acts{display:flex;gap:12px;margin-top:28px}
+#yrp .rp-acts button{padding:12px 24px;border-radius:999px;font-weight:650;font-size:15px;background:oklch(1 0 0/.1);color:#fff}
+#yrp .rp-acts button.rp-pri{background:oklch(.84 .16 75);color:#1a1200}
+#yrp .rp-acts button:hover{filter:brightness(1.12)}
+#yrp .rp-tapL,#yrp .rp-tapR{position:absolute;top:80px;bottom:0;z-index:1;cursor:pointer}
+#yrp .rp-tapL{left:0;width:30%}#yrp .rp-tapR{right:0;width:70%}
+#yrp .rp-vs{width:96px;height:96px;margin-bottom:4px;overflow:visible;filter:drop-shadow(0 0 24px oklch(.82 .16 75/.6))}
+#yrp .rp-vs .rp-ray{fill:oklch(.82 .16 75/.15);stroke:oklch(.86 .16 75);stroke-width:2.2;stroke-linejoin:round}
+#yrp .rp-vs .rp-spin{transform-origin:52px 52px;animation:vspin 12s linear infinite}
+#yrp .rp-vs .rp-in{fill:oklch(.86 .16 75)}
+html[data-calm] #yrp .rp-sl.rp-on>*{opacity:1;animation:none}
+/* кнопка підсумків у шапці */
+#yrbtn{display:none;align-items:center;gap:6px;height:32px;padding:0 6px;margin-right:14px;font:500 13px var(--body);color:var(--dim);background:none;border:0}
+#yrbtn:hover{color:var(--tx)}
+#yrbtn svg{width:12px;height:12px;fill:oklch(.84 .16 75)}
+html[data-season=winter] #yrbtn.on{display:inline-flex}
+body.loading #yrbtn{display:none!important}
+
 </style>
 </head>
 <body class="loading">
@@ -686,7 +801,7 @@ dialog.wn::backdrop{background:oklch(0 0 0/.62);backdrop-filter:blur(3px)}
   <header class="bar" data-tauri-drag-region>
     <div class="brand" data-tauri-drag-region><span class="logo" data-tauri-drag-region><svg class="mk" viewBox="0 0 64 64" aria-hidden="true"><path d="M24 19c0-10 16-10 16 0"/><path d="M20 26l4-7h16l4 7z"/><path d="M22 26v22M42 26v22"/><path d="M19 48h26l-2 6H21z"/><path class="fl" d="M32 29c3 3.2 4.5 5.6 4.5 8a4.5 4.5 0 0 1-9 0c0-2.4 1.5-4.8 4.5-8z"/></svg></span><b data-tauri-drag-region>Ліхтар</b></div>
     <label class="sb"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><input id="gs" type="search" placeholder="Пошук ігор" autocomplete="off" aria-label="Пошук ігор"><kbd>/</kbd></label>
-    <div class="bar-r" data-tauri-drag-region><span id="dock"></span><button class="pill" id="updbtn" hidden></button><div class="wc"><button id="min" aria-label="Згорнути">&#8212;</button><button id="cls" class="x" aria-label="Закрити">&#10005;</button></div></div>
+    <div class="bar-r" data-tauri-drag-region><span id="dock"></span><button id="yrbtn" title="Підсумки року"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l1.6 6.2L19.8 4.2 16.8 10.4 23 12l-6.2 1.6 3 6.2-6.2-3L12 23l-1.6-6.2-6.2 3 3-6.2L1 12l6.2-1.6-3-6.2 6.2 3z"/></svg><span id="yrbtn-t">Підсумки року</span></button><button class="pill" id="updbtn" hidden></button><div class="wc"><button id="min" aria-label="Згорнути">&#8212;</button><button id="cls" class="x" aria-label="Закрити">&#10005;</button></div></div>
   </header>
   <div class="main">
     <nav id="rail" aria-label="Основна навігація"><i class="ri" id="ri"></i><div class="list" id="list"></div></nav>
@@ -696,7 +811,9 @@ dialog.wn::backdrop{background:oklch(0 0 0/.62);backdrop-filter:blur(3px)}
 </div>
 <button id="sup" hidden aria-hidden="true" tabindex="-1"></button>
 <div id="toasts" aria-live="polite"></div>
+<div id="garland" aria-hidden="true"></div><canvas id="snowfx" aria-hidden="true"></canvas>
 <div id="splash"><div class="sp-core">
+  <svg class="vstar" viewBox="0 0 104 150" aria-hidden="true"><path class="pole" d="M52 80V146"/><path class="rb a" d="M52 78c-6 12 4 20-4 34s2 20-2 28"/><path class="rb b" d="M52 78c7 12-3 21 5 34s-3 19 2 27"/><circle class="ring" cx="52" cy="52" r="46"/><g class="spin"><path class="ray" d="M52 4L59 35 86 18 69 45 100 52 69 59 86 86 59 69 52 100 45 69 18 86 35 59 4 52 35 45 18 18 45 35Z"/></g><circle class="in" cx="52" cy="52" r="9"/></svg>
   <svg class="mk big" viewBox="0 0 64 64" aria-hidden="true"><path d="M24 19c0-10 16-10 16 0"/><path d="M20 26l4-7h16l4 7z"/><path d="M22 26v22M42 26v22"/><path d="M19 48h26l-2 6H21z"/><path class="fl" d="M32 29c3 3.2 4.5 5.6 4.5 8a4.5 4.5 0 0 1-9 0c0-2.4 1.5-4.8 4.5-8z"/></svg>
   <div class="sp-lines" id="sp-ln"><div class="tr" style="--p:0"><span class="en">CATALOG</span><span class="ua">Каталог</span><i class="fr"></i></div><div class="tr" style="--p:0"><span class="en">PATHS</span><span class="ua">Шляхи</span><i class="fr"></i></div><div class="tr" style="--p:0"><span class="en">GAMES</span><span class="ua">Ігри</span><i class="fr"></i></div><div class="tr" style="--p:0"><span class="en">UPDATES</span><span class="ua">Оновлення</span><i class="fr"></i></div><div class="tr" style="--p:0"><span class="en">READY</span><span class="ua">Готово</span><i class="fr"></i></div></div>
   <div class="sp-n"><span id="sp-n">0</span>%</div>
@@ -725,14 +842,18 @@ dialog.wn::backdrop{background:oklch(0 0 0/.62);backdrop-filter:blur(3px)}
 <script>
 const T = window.__TAURI__, DEMO = !T?.core;
 /* Чи вже запускали Ліхтар раніше (до того, як щось запишемо): відрізняє оновлення зі старої версії від чистого встановлення */
+const lsGet = k => { try { return localStorage.getItem(k); } catch { return null; } };
+const lsSet = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} };
 const HAD_DATA = (() => { try { return Object.keys(localStorage).some(k => k.startsWith('lichtar.') && k !== 'lichtar.demoVer'); } catch { return false; } })();
 const SUPPORT = {email:'hopethatislight@gmail.com', issues:'https://github.com/gustihax/lichtar/issues'};
 /* Віддалений каталог (GitHub raw). Порожньо = беремо вбудований BUNDLED нижче. */
 const CATALOG_URL = 'https://raw.githubusercontent.com/gustihax/lichtar-catalog/main/catalog.json';
 /* Живі стрічки новин (RSS). З кожної беруться лише матеріали про українізацію. */
+const Q_UA = encodeURIComponent('українізатор');
+/* Стрічки пошуку дають лише новини про українізатори і не витісняються загальним потоком; де пошук не працює, читаємо звичайну стрічку */
 const NEWS_FEEDS = [
-  {name:'Таємна кімната', url:'https://tayemnakimnata.com/feed/'},
-  {name:'ITC.ua', url:'https://itc.ua/ua/feed/'},
+  {name:'Таємна кімната', url:`https://tayemnakimnata.com/?s=${Q_UA}&feed=rss2`},
+  {name:'ITC.ua', url:`https://itc.ua/ua/?s=${Q_UA}&feed=rss2`},
   {name:'Root Nation', url:'https://root-nation.com/ua/feed/'},
   {name:'Mezha', url:'https://mezha.media/feed/'},
   {name:'УНІАН', url:'https://rss.unian.net/site/news_ukr.rss'}
@@ -907,7 +1028,7 @@ const HOME = {id:'home',home:true,name:'Ліхтар',hue:75};
 let featuredId = null, recovered = [];
 let games = [HOME], news = [], sel = 0, view = 'home', busy = null, armed = false, q = '', flt = 'all', catSource = 'вбудований', catErr = '';
 const PK = 'lichtar.prefs';
-const DEF = {mode:'auto',tint:'neutral',accent:75,closeOnPlay:false,autoUpdate:true,stats:false,steamBg:true,calm:false,railHover:true,autoCatalog:true,confirmRollback:true,catalogUrl:'',watch:[]};
+const DEF = {mode:'auto',tint:'neutral',accent:75,closeOnPlay:false,autoUpdate:true,stats:false,steamBg:true,calm:false,railHover:true,autoCatalog:true,confirmRollback:true,catalogUrl:'',watch:[],festive:true};
 const prefs = Object.assign({}, DEF, (()=>{ try { return JSON.parse(localStorage.getItem(PK)) || {}; } catch { return {}; } })());
 const savePrefs = () => { try { localStorage.setItem(PK, JSON.stringify(prefs)); } catch {} };
 const applyTheme = () => { const r = document.documentElement; prefs.mode === 'auto' ? r.removeAttribute('data-theme') : r.setAttribute('data-theme', prefs.mode); r.toggleAttribute('data-calm', !!prefs.calm); r.dataset.rail = prefs.railHover ? 'hover' : 'fixed'; r.dataset.tint = prefs.tint; };
@@ -932,6 +1053,187 @@ function announceReleased(){
   prefs.watch = watched.filter(id => !out.some(g => g.id === id)); savePrefs();
   notify(out.length === 1 ? `Вийшов переклад ${out[0].name}. Він уже в каталозі` : `Вийшли переклади: ${out.map(g => g.name).join(', ')}`, 'ok');
 }
+/* ===== Сезонна тема. Зима сама вмикається 1 грудня і сама зникає 15 січня, без оновлення програми.
+   Каталог може лише вимкнути її раніше: "season": "none". ===== */
+let catSeason;
+try { const c = JSON.parse(localStorage.getItem('lichtar.catalog')); if (c && 'season' in c) catSeason = c.season; } catch {}
+const inWinter = () => { const d = new Date(), m = d.getMonth(), day = d.getDate(); return m === 11 || (m === 0 && day <= 14); };
+const seasonNow = () => (catSeason === 'none' || catSeason === '' || catSeason === false) ? '' : inWinter() ? 'winter' : '';
+const isWinter = () => seasonNow() === 'winter' && prefs.festive !== false;
+function applySeason(){
+  const on = isWinter(), r = document.documentElement, was = r.dataset.season === 'winter';
+  on ? r.dataset.season = 'winter' : delete r.dataset.season;
+  if (on && !was) { buildGarland(); snow.start(); }
+  const yb = $('#yrbtn'); if (yb) { const d = new Date(), m = d.getMonth(), dd = d.getDate(); yb.classList.toggle('on', on && ((m === 11 && dd >= 15) || (m === 0 && dd <= 14))); $('#yrbtn-t').textContent = `Підсумки ${recapYear()}`; yb.onclick = () => showYear(); }
+  if (!on && was) snow.stop();
+}
+
+/* гірлянда під шапкою: провисає між гачками, лампочки мерехтять у різному темпі */
+const BULBS = ['oklch(.84 .16 75)', 'oklch(.95 .04 85)', 'oklch(.72 .15 250)', 'oklch(.9 .17 98)', 'oklch(.84 .16 75)', 'oklch(.68 .19 30)'];
+function buildGarland(){
+  const host = $('#garland'); if (!host) return;
+  const W = Math.max(320, innerWidth), n = Math.max(3, Math.round(W / 190)), seg = W / n, NS = 'http://www.w3.org/2000/svg';
+  let d = 'M0 4';
+  for (let i = 0; i < n; i++) { const sag = 9 + ((i * 7) % 4); d += ` Q${(i + .5) * seg} ${4 + sag * 2} ${(i + 1) * seg} 4`; }
+  const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', `0 0 ${W} 34`); svg.setAttribute('preserveAspectRatio', 'none');
+  const wire = document.createElementNS(NS, 'path'); wire.setAttribute('d', d); wire.setAttribute('class', 'wire'); svg.append(wire);
+  host.replaceChildren(svg);
+  for (let i = 0; i <= n; i++) { const h = document.createElementNS(NS, 'circle'); h.setAttribute('cx', i * seg); h.setAttribute('cy', 4); h.setAttribute('r', 2.2); h.setAttribute('class', 'hk'); svg.append(h); }
+  const L = wire.getTotalLength(), step = 30; let k = 0;
+  for (let s = 14; s < L - 8; s += step, k++) {
+    const p = wire.getPointAtLength(s), q = wire.getPointAtLength(Math.min(L, s + 1));
+    const ang = Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI * .45;
+    const g = document.createElementNS(NS, 'g');
+    g.setAttribute('class', 'bb'); g.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${ang.toFixed(1)})`);
+    g.style.setProperty('--c', BULBS[k % BULBS.length]);
+    g.style.setProperty('--td', (2.4 + (k * 37 % 19) / 10).toFixed(1) + 's');
+    g.style.setProperty('--dl', (-(k * 53 % 31) / 10).toFixed(1) + 's');
+    g.innerHTML = '<ellipse class="gw" cx="0" cy="9" rx="8" ry="10"/><rect class="cap" x="-2.2" y="0" width="4.4" height="3.8" rx="1"/><ellipse class="gl" cx="0" cy="9" rx="3.8" ry="5.6"/><ellipse class="hl" cx="-1.2" cy="7" rx="1" ry="1.8"/>';
+    svg.append(g);
+  }
+}
+let garlandTm;
+addEventListener('resize', () => { clearTimeout(garlandTm); garlandTm = setTimeout(() => isWinter() && buildGarland(), 200); });
+/* хвиля вогників, коли переклад встановлено */
+function festiveWave(){
+  if (!isWinter()) return;
+  const bs = [...document.querySelectorAll('#garland .bb')];
+  bs.forEach((b, i) => { b.classList.remove('wv'); void b.getBBox(); b.style.setProperty('--wd', (i * .035).toFixed(3) + 's'); b.classList.add('wv'); });
+  setTimeout(() => bs.forEach(b => b.classList.remove('wv')), bs.length * 35 + 900);
+}
+
+/* сніг: рідкий, повільний; з плиток осипається при наведенні */
+const snow = (() => {
+  let cv, cx, raf = 0, last = 0, flakes = [], bits = [], W = 0, H = 0, dpr = 1;
+  const fit = () => { dpr = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const want = Math.round(W * H / 21000); while (flakes.length < want) flakes.push(mk(true)); flakes.length = want; };
+  const mk = any => ({x: Math.random() * W, y: any ? Math.random() * H : -6, r: .7 + Math.random() ** 2 * 2, v: 10 + Math.random() * 22, a: .25 + Math.random() * .5, sw: 6 + Math.random() * 16, ph: Math.random() * 6.3, f: .3 + Math.random() * .6});
+  function frame(t){
+    raf = requestAnimationFrame(frame);
+    const dt = Math.min(.05, (t - (last || t)) / 1000); last = t;
+    if (document.hidden) return;
+    cx.clearRect(0, 0, W, H);
+    for (const f of flakes) {
+      f.y += f.v * dt; f.ph += f.f * dt;
+      if (f.y > H + 6) Object.assign(f, mk(false));
+      cx.globalAlpha = f.a; cx.beginPath(); cx.arc(f.x + Math.sin(f.ph) * f.sw, f.y, f.r, 0, 6.283); cx.fillStyle = '#fff'; cx.fill();
+    }
+    bits = bits.filter(b => (b.l -= dt) > 0);
+    for (const b of bits) {
+      b.vy += 260 * dt; b.vx *= .985; b.x += b.vx * dt; b.y += b.vy * dt;
+      cx.globalAlpha = Math.min(1, b.l * 1.6) * .95; cx.beginPath(); cx.arc(b.x, b.y, b.r, 0, 6.283); cx.fillStyle = '#f4f8ff'; cx.fill();
+    }
+    cx.globalAlpha = 1;
+  }
+  return {
+    start(){ cv = $('#snowfx'); if (!cv || raf) return; cx = cv.getContext('2d'); fit(); addEventListener('resize', fit); last = 0; raf = requestAnimationFrame(frame); },
+    stop(){ cancelAnimationFrame(raf); raf = 0; removeEventListener('resize', fit); if (cx) cx.clearRect(0, 0, W, H); },
+    burst(rect, amount){
+      if (!raf || prefs.calm) return;
+      const top = cv.getBoundingClientRect().top, n = Math.round(10 + amount * 26);
+      for (let i = 0; i < n; i++) bits.push({x: rect.left + Math.random() * rect.width, y: rect.top - top + 4 + Math.random() * 8, vx: (Math.random() - .5) * 70, vy: -30 - Math.random() * 70, r: .8 + Math.random() * 1.8, l: .9 + Math.random() * .7});
+    }
+  };
+})();
+
+/* шапки снігу: ростуть поволі, переживають перемальовування (вік рахуємо від часу) */
+const CAP_GROW = 40, snowT0 = Date.now() - 22000, shedAt = {};
+const capAge = id => (Date.now() - (shedAt[id] || snowT0)) / 1000;
+const snowCap = g => isWinter() ? `<i class="snowcap" style="--sx:-${(g.id.length * 37 + g.id.charCodeAt(0) * 13) % 150}px;animation-delay:-${capAge(g.id).toFixed(1)}s"></i>` : '';
+document.addEventListener('mouseover', e => {
+  const t = e.target.closest?.('.tile'); if (!t || t.contains(e.relatedTarget) || !isWinter()) return;
+  const cap = t.querySelector('.snowcap'), g = games[+t.dataset.i]; if (!cap || !g || cap.classList.contains('shed')) return;
+  const age = capAge(g.id); if (age < 5) return;
+  snow.burst(t.getBoundingClientRect(), Math.min(1, age / CAP_GROW));
+  shedAt[g.id] = Date.now(); cap.classList.add('shed');
+  cap.addEventListener('animationend', () => { cap.classList.remove('shed'); cap.style.animation = 'none'; void cap.offsetWidth; cap.style.animation = ''; cap.style.animationDelay = '0s'; }, {once: true});
+});
+
+/* історія встановлень для «Твій рік з Ліхтарем» */
+const HIST_KEY = 'lichtar.history';
+const installHist = () => { try { const a = JSON.parse(lsGet(HIST_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch { return []; } };
+const noteInstall = id => { const h = installHist(); h.push({id, ts: Date.now()}); lsSet(HIST_KEY, JSON.stringify(h.slice(-300))); };
+
+/* «Твій рік з Ліхтарем» */
+const recapYear = () => { const d = new Date(); return d.getMonth() === 0 ? d.getFullYear() - 1 : d.getFullYear(); };
+const plural = (n, a, b, c) => { const m10 = n % 10, m100 = n % 100; return m10 === 1 && m100 !== 11 ? a : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? b : c; };
+const nf = n => Number(n).toLocaleString('uk-UA');
+function yearStats(Y){
+  const list = games.filter(g => !g.home), byId = id => list.find(g => g.id === id);
+  const mine = installHist().filter(h => new Date(h.ts).getFullYear() === Y && byId(h.id)).sort((a, b) => a.ts - b.ts);
+  const ids = [...new Set(mine.map(h => h.id))];
+  const fromHistory = !!ids.length;
+  const myGames = fromHistory ? ids.map(byId) : list.filter(g => g.cur);
+  const first = mine.length ? {g: byId(mine[0].id), d: new Date(mine[0].ts)} : null;
+  let updates = 0; const released = [];
+  for (const g of list) {
+    const dates = (Array.isArray(g.log) ? g.log : []).map(e => parseUaDate(e && e.d)).filter(Boolean);
+    updates += dates.filter(d => d.getFullYear() === Y).length;
+    if (g.url && dates.length && new Date(Math.min(...dates.map(Number))).getFullYear() === Y) released.push(g);
+  }
+  const downloads = Object.values(dl || {}).reduce((s, v) => s + (+v || 0), 0);
+  const wip = list.filter(g => g.wip);
+  return {myGames, fromHistory, first, released, updates, downloads, wip};
+}
+const rpCover = (g, extra = '') => { const c = g && cover(g); return `<div class="rp-cv" style="--th:${esc(g?.hue ?? 75)}${extra}">${c ? `<img src="${esc(c)}" alt="" onerror="this.remove()">` : ''}<span>${esc((g?.name || '?')[0])}</span></div>`; };
+const RP_STAR = '<svg class="rp-vs" viewBox="0 0 104 104" aria-hidden="true"><g class="rp-spin"><path class="rp-ray" d="M52 4L59 35 86 18 69 45 100 52 69 59 86 86 59 69 52 100 45 69 18 86 35 59 4 52 35 45 18 18 45 35Z"/></g><circle class="rp-in" cx="52" cy="52" r="9"/></svg>';
+function showYear(){
+  const Y = recapYear(), s = yearStats(Y), N = s.myGames.length;
+  const pl = (n, a, b, c) => `${nf(n)} ${plural(n, a, b, c)}`;
+  const dm = d => `${d.getDate()} ${MONTHS[d.getMonth()]}`;
+  const slides = [];
+  slides.push({bg: s.myGames[0] || s.released[0], html: `${RP_STAR}<div class="rp-yy">${Y}</div><div class="rp-h">Рік, коли ігри заговорили <em>українською</em></div><p class="rp-p">Ось як він минув у Ліхтарі.</p>`});
+  if (N) {
+    const fan = s.myGames.slice(0, 5), mid = (fan.length - 1) / 2;
+    slides.push({bg: fan[0], html: `<div class="rp-fan">${fan.map((g, i) => rpCover(g, `;--r:${((i - mid) * 9).toFixed(1)}deg;--y:${(Math.abs(i - mid) * 14).toFixed(0)}px;z-index:${10 - Math.abs(i - mid) * 2 | 0}`)).join('')}</div><div class="rp-n" data-count="${N}">${N}</div><div class="rp-h">${plural(N, 'українізатор', 'українізатори', 'українізаторів')} ${s.fromHistory ? 'встановлено цього року' : 'у твоїй бібліотеці'}</div>`});
+  } else {
+    slides.push({html: `<div class="rp-h">Цього року ти ще нічого <em>не встановив</em></div><p class="rp-p">Каталог чекає. Одна кнопка, і гра заговорить українською.</p>`});
+  }
+  if (s.first && s.first.g) slides.push({bg: s.first.g, html: `<div class="rp-k">Усе почалося ${dm(s.first.d)}</div>${rpCover(s.first.g, ';width:240px').replace('class="rp-cv"', 'class="rp-cv rp-hero"')}<div class="rp-h">${esc(s.first.g.name)}</div><p class="rp-p">Твій перший переклад ${Y} року.</p>`});
+  if (s.released.length || s.updates) {
+    const st = [[s.released.length, plural(s.released.length, 'новий переклад', 'нові переклади', 'нових перекладів')], [s.updates, plural(s.updates, 'оновлення', 'оновлення', 'оновлень')], s.downloads ? [s.downloads, plural(s.downloads, 'завантаження', 'завантаження', 'завантажень')] : null].filter(x => x && x[0]);
+    slides.push({bg: s.released[0], html: `<div class="rp-k">Тлумачі Світла у ${Y}</div><div class="rp-h">Ми не сиділи <em>без діла</em></div><div class="rp-row">${s.released.slice(0, 6).map(g => rpCover(g)).join('')}</div><div class="rp-stats">${st.map(([n, t]) => `<div><b>${nf(n)}</b><span>${t}</span></div>`).join('')}</div>`});
+  }
+  if (s.wip.length) slides.push({bg: s.wip[0], html: `<div class="rp-k">Далі буде</div><div class="rp-h">${pl(s.wip.length, 'гра', 'гри', 'ігор')} уже <em>в роботі</em></div><div class="rp-row">${s.wip.slice(0, 6).map(g => rpCover(g).replace('class="rp-cv"', 'class="rp-cv rp-dim"').replace('</div>', g.progress != null ? `<i class="rp-bar" style="--pg:${Math.max(0, Math.min(100, +g.progress))}%"></i></div>` : '</div>')).join('')}</div><p class="rp-p">Побачимося у ${Y + 1}. Натисни «Повідомити, коли вийде» на сторінці гри.</p>`});
+  const strip = (s.myGames.length ? s.myGames : s.released).slice(0, 4);
+  slides.push({final: true, bg: strip[0], html: `<div class="rp-card"><div class="rp-ct"><b>${Y}</b><span>Мій рік з Ліхтарем</span></div>${strip.length ? `<div class="rp-strip">${strip.map(g => rpCover(g)).join('')}</div>` : ''}<div class="rp-cs"><div><b>${nf(N)}</b><span>${plural(N, 'українізатор', 'українізатори', 'українізаторів')}</span></div><div><b>${nf(s.released.length)}</b><span>${plural(s.released.length, 'новий переклад', 'нові переклади', 'нових перекладів')}</span></div><div><b>${nf(s.wip.length)}</b><span>в роботі</span></div></div><div class="rp-cf"><span>Ліхтар</span><span>Тлумачі Світла</span></div></div><div class="rp-acts"><button class="rp-pri" id="rp-sh">Скопіювати текст</button><button id="rp-cl">Закрити</button></div>`});
+
+  $('#yrp')?.remove();
+  const el = document.createElement('div'); el.id = 'yrp'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', `Твій ${Y} з Ліхтарем`);
+  el.innerHTML = `<div class="rp-bg"></div><div class="rp-top">${slides.map(() => '<div class="rp-seg"><i></i></div>').join('')}<button class="rp-x" aria-label="Закрити">×</button></div><div class="rp-brand"><b>Ліхтар</b> · підсумки ${Y}</div><div class="rp-tapL"></div><div class="rp-tapR"></div><div class="rp-st">${slides.map(x => `<section class="rp-sl">${x.html}</section>`).join('')}</div>`;
+  document.body.append(el);
+  const segs = [...el.querySelectorAll('.rp-seg')], secs = [...el.querySelectorAll('.rp-sl')], bg = el.querySelector('.rp-bg'), DUR = 6500;
+  let cur = -1, tm = 0;
+  const close = () => { clearTimeout(tm); removeEventListener('keydown', key, true); el.remove(); };
+  const show = i => {
+    if (i < 0) i = 0; if (i >= slides.length) return close();
+    cur = i; clearTimeout(tm);
+    segs.forEach((sg, k) => { sg.classList.toggle('rp-done', k < i); sg.classList.remove('rp-cur'); }); void segs[i].offsetWidth; segs[i].classList.add('rp-cur'); segs[i].style.setProperty('--dur', DUR + 'ms');
+    secs.forEach((sc, k) => sc.classList.toggle('rp-on', k === i));
+    const g = slides[i].bg, c = g && cover(g); bg.style.backgroundImage = c ? `url("${c.replace(/"/g, '%22')}")` : 'none';
+    const n = secs[i].querySelector('[data-count]');
+    if (n && !prefs.calm) { const to = +n.dataset.count, t0 = performance.now() + 300; n.textContent = '0'; (function tick(t){ const k = Math.min(1, Math.max(0, (t - t0) / 1100)); n.textContent = nf(Math.round(to * (1 - (1 - k) ** 3))); if (k < 1 && cur === i) requestAnimationFrame(tick); })(t0); }
+    if (!slides[i].final) tm = setTimeout(() => show(cur + 1), DUR); else segs[i].classList.add('rp-done');
+  };
+  const key = e => { if (e.key === 'Escape') { e.preventDefault(); close(); } else if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); show(cur + 1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); show(cur - 1); } };
+  addEventListener('keydown', key, true);
+  el.querySelector('.rp-x').onclick = close;
+  el.querySelector('.rp-tapL').onclick = () => show(cur - 1);
+  el.querySelector('.rp-tapR').onclick = () => { if (!slides[cur].final) show(cur + 1); };
+  el.querySelector('#rp-cl').onclick = close;
+  el.querySelector('#rp-sh').onclick = async () => {
+    let txt = `Мій ${Y} з Ліхтарем: ${pl(N, 'українізатор', 'українізатори', 'українізаторів')}`;
+    if (s.first?.g) txt += `, усе почалося з ${s.first.g.name}`;
+    txt += '.';
+    if (s.released.length) txt += ` Тлумачі Світла цього року випустили ${pl(s.released.length, 'переклад', 'переклади', 'перекладів')}.`;
+    txt += ' https://gustihax.github.io/lichtar/';
+    try { await navigator.clipboard.writeText(txt); notify('Текст скопійовано', 'ok'); } catch { notify('Не вдалося скопіювати', 'err'); }
+  };
+  show(0);
+  lsSet('lichtar.year', String(Y));
+}
+applySeason();
+setInterval(applySeason, 3600e3);
 const KIND_ERR = /^(Помилка|Не вдалося|Каталог не оновлено|Файл «|Мало місця|У цій теці немає|Лише в програмі)|не знайдено|патча ще немає/i;
 const KIND_OK = /встановлено|скопійовано|збережено|оновлено|повернуто|скинуто|Знайдено/i;
 let subTm = 0;
@@ -987,7 +1289,7 @@ async function load(force = false){
     const [paths, vers] = await Promise.all([call('get_paths'), call('installed_versions')]);
     mark(2,'Шукаю ігри на комп’ютері');
     cat.games.forEach(g => { if (g.progress == null && g.translationProgress != null) g.progress = Number(g.translationProgress); g.wip = !g.url; });
-    games = [HOME, ...cat.games]; news = mergeNews(cat.news || [], logNews(cat.games)); featuredId = cat.featured || null;
+    games = [HOME, ...cat.games]; news = mergeNews(cat.news || [], logNews(cat.games), savedLive()); featuredId = cat.featured || null; catSeason = 'season' in cat ? cat.season : undefined; applySeason();
     await Promise.all(games.slice(1).map(async g => {
       g.cur = vers[g.id]?.version || null; g.curBuild = vers[g.id]?.build || null;
       const saved = paths[g.id];
@@ -1014,10 +1316,29 @@ async function liveNews(){
   } catch {} }));
   return out;
 }
-async function refreshNews(){
-  const live = await liveNews(); if (!live.length) return;
-  news = mergeNews(live, news.filter(n => !live.some(l => l.u === n.u)));
+/* Знайдені новини з інтернету запам'ятовуємо: стрічка накопичується, а не зникає, коли сайт публікує інше */
+const LIVE_KEY = 'lichtar.liveNews', LIVE_MAX = 40, LIVE_DAYS = 365;
+function savedLive(){
+  try {
+    const min = new Date(Date.now() - LIVE_DAYS * 864e5).toISOString().slice(0,10);
+    const a = JSON.parse(lsGet(LIVE_KEY) || '[]');
+    return Array.isArray(a) ? a.filter(n => n && n.u && n.t && (n.ts || '') >= min) : [];
+  } catch { return []; }
+}
+function mergeLive(...lists){
+  const seen = new Set(), out = [];
+  for (const n of lists.flat()) { if (!n || seen.has(n.u)) continue; seen.add(n.u); out.push(n); }
+  return out.sort((a,b) => (b.ts || '').localeCompare(a.ts || '')).slice(0, LIVE_MAX);
+}
+function applyLive(live){
+  news = mergeNews(live, news.filter(n => !n.u || !live.some(l => l.u === n.u)));
   if (view === 'home') render();
+}
+async function refreshNews(){
+  const fresh = await liveNews();
+  const all = mergeLive(fresh, savedLive());
+  if (fresh.length) lsSet(LIVE_KEY, JSON.stringify(all));
+  if (all.length) applyLive(all);
 }
 async function splash(){
   document.documentElement.style.setProperty('--h', 75);
@@ -1139,7 +1460,7 @@ function renderGames(){
 function tileHtml(g, i, n){
   const c = cover(g), st = state(g);
   const sub = st === 'update' ? 'Є оновлення' : st === 'repair' ? 'Потрібне відновлення' : st === 'soon' ? 'У роботі' + (g.progress != null ? ', ' + g.progress + '%' : '') : st === 'path' ? 'Не знайдено на ПК' : st === 'ready' ? 'Встановлено ' + esc(g.cur) : (g.progress != null ? g.progress + '% перекладено' : 'Не встановлено');
-  return `<button class="tile ${g.cur ? 'on' : 'off'}${g.progress != null && g.progress < 100 ? ' hp' : ''}" data-i="${i}" aria-label="${esc(g.name)}" style="--th:${esc(g.hue)};--i:${n}"><span class="fb">${esc(g.name[0])}</span>${c ? `<span class="pic"><img src="${esc(c)}" alt="" loading="lazy"></span>` : ''}${g.progress != null && g.progress < 100 ? `<i class="pgb" style="--pg:${Math.max(0, Math.min(100, +g.progress))}%" title="Переклад: ${esc(g.progress)}%"></i>` : ''}${st === 'update' ? '<i class="bdg">Оновлення</i>' : g.badge ? `<i class="bdg">${esc(g.badge)}</i>` : ''}<span class="nm">${esc(g.name)}<small>${sub}</small></span></button>`;
+  return `<button class="tile ${g.cur ? 'on' : 'off'}${g.progress != null && g.progress < 100 ? ' hp' : ''}" data-i="${i}" aria-label="${esc(g.name)}" style="--th:${esc(g.hue)};--i:${n}">${snowCap(g)}<span class="fb">${esc(g.name[0])}</span>${c ? `<span class="pic"><img src="${esc(c)}" alt="" loading="lazy"></span>` : ''}${g.progress != null && g.progress < 100 ? `<i class="pgb" style="--pg:${Math.max(0, Math.min(100, +g.progress))}%" title="Переклад: ${esc(g.progress)}%"></i>` : ''}${st === 'update' ? '<i class="bdg">Оновлення</i>' : g.badge ? `<i class="bdg">${esc(g.badge)}</i>` : ''}<span class="nm">${esc(g.name)}<small>${sub}</small></span></button>`;
 }
 const openUrl = async u => { try { await call('open_url', {url: u}); } catch { window.open(u, '_blank'); } };
 const WISH_KEY = 'lichtar.wish';
@@ -1222,7 +1543,8 @@ function panel(){
        <div class="seg"><button id="ag" aria-pressed="${!custom}">Від гри</button><button id="ac" aria-pressed="${custom}">Свій</button></div></div>
        ${custom?`<div class="dots">${HUES.map(h=>`<button class="dot" data-h="${h}" style="--dh:${h}" aria-label="Відтінок ${h}" aria-pressed="${prefs.accent===h}"></button>`).join('')}</div><input type="range" id="hue" min="0" max="360" value="${prefs.accent}" aria-label="Відтінок">`:''}</div>`
     + row('Картинка гри на фоні','Беремо зі Steam', sw('steamBg'))
-    + row('Вимкнути анімації','', sw('calm'));
+    + row('Вимкнути анімації','', sw('calm'))
+    + (seasonNow() === 'winter' ? row('Святковий настрій','Сніг і гірлянда', sw('festive')) : '');
   if (tab==='behavior') return row('Закривати Ліхтар після запуску гри','', sw('closeOnPlay'))
     + row('Оновлювати каталог при запуску','Інакше буде те, що збережено востаннє', sw('autoCatalog'))
     + row('Питати перед відкатом','Щоб випадково не стерти переклад', sw('confirmRollback'));
@@ -1247,7 +1569,7 @@ function renderSettings(){
   const on = (sel, fn) => document.querySelectorAll(sel).forEach(b=>b.onclick=()=>fn(b));
   const gm = id => games.find(g=>g.id===id);
   on('[data-tab]', b=>{ tab = b.dataset.tab; renderSettings(); });
-  on('[data-sw]', b=>{ prefs[b.dataset.sw] = !prefs[b.dataset.sw]; savePrefs(); applyTheme(); render(); });
+  on('[data-sw]', b=>{ prefs[b.dataset.sw] = !prefs[b.dataset.sw]; savePrefs(); applyTheme(); applySeason(); render(); });
   on('[data-seg]', b=>{ prefs[b.dataset.seg] = b.dataset.v; savePrefs(); applyTheme(); render(); });
   on('#ag', ()=>{ prefs.accent = 'game'; savePrefs(); render(); });
   on('#ac', ()=>{ if (prefs.accent === 'game') prefs.accent = 200; savePrefs(); render(); });
@@ -1405,7 +1727,7 @@ async function install(g){
   try {
     await call('install_patch',{id:g.id,version:g.version,url:g.url,sha256:g.sha256,gameDir:g.path,appid:g.steam_appid ?? null});
     const v = (await call('installed_versions'))[g.id]; g.cur = v?.version || g.version; g.curBuild = v?.build || null; await health(g);
-    setStatus(`${g.name} ${g.version} встановлено. Можна грати`); log(`встановлено ${g.id} ${g.version}`); stat(g, true);
+    setStatus(`${g.name} ${g.version} встановлено. Можна грати`); log(`встановлено ${g.id} ${g.version}`); stat(g, true); noteInstall(g.id); festiveWave();
   } catch(err){
     g.err = errText(err); setStatus(g.err); log(`помилка ${g.id}: ${err}`);
     if (String(err) !== 'CANCELLED') stat(g, false);
@@ -1526,8 +1848,6 @@ async function applySelf(){
 }
 /* ---- «Що нового»: після оновлення показуємо список змін з опису релізу на GitHub ---- */
 const APP_REPO = 'gustihax/lichtar', VER_KEY = 'lichtar.ver', NOTES_KEY = 'lichtar.notes';
-const lsGet = k => { try { return localStorage.getItem(k); } catch { return null; } };
-const lsSet = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} };
 function notesHtml(md){
   const inl = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`(.+?)`/g, '<code>$1</code>');
   const SV = d => `<svg viewBox="0 0 12 12" aria-hidden="true"><path d="${d}"/></svg>`;
